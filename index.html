@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Float</title>
+<meta name="description" content="A calm training companion for an attacking midfielder.">
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Float">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAdwSURBVHhe7dxfiFRVAMdx3yMKEcOissjowUIMsSglROmfFCYlFUlsSGwkJSUlBpoPsURlkAhFSAT1VBARSNE/6B/k0xaKZRkSpQWhvUhkdOI3tbGdO+2cO/fO7jm/+T58XmTmzs6dr+eee+6dmXXa6WcGwMWs+B+AkhE0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBA0rBD0gF297Jpw/Y03hS1bt4U1t9waVqy6tvIYtIegB2D2nLlh+44nwpf7vwrHfv6l4tA334Vnnt0V5p1zXuW5aIagW6YR+dPP9lUi7kbBa/SOt4H+EXSL7t+4qRJtirEnn6psC/0h6JYsWXplOPL90Uqsqdbdfmdlm6iPoFugOfMHH35cibQOTT/mX3hRZduoh6Bb8NDmRyqB9uPFPS9Xto16CLoFqSeBvWjKotE+3j7SEXRDmibEYTahter4NZCOoBvShZI4yiY23DtaeQ2kI+iG2g5aVxTj10A6gm5IF1LiKJtYf/c9lddAOoJuqO05NFcOmyHoFjRdg57AKkdzBN2Cfi95x3TDUrxt1EPQLdn7znuVQOvQlULuvmuOoFty6aLFje7lYO7cDoJukVYo+omapbr2EHSfzphzVrhk+eqwYnR7WDv2Shh56aPw8Ps/hZ37/wjjP/xaibabgz+eCLsPnAqPfnKi8/x1T7/e2Z62q+3Hr4neCDrR7Hnnh8vXjHSi2/jm12HbeJjSG9+eDIeOHq9ELIePHQ97D58MO8b/rDxvstHXvuj8Z9Hr6vXjvwlVBD2FsxdcFpaPbOmMnnFsqTRiP3/w9389d+BU5TGp1r/wbrjqrk2dvyv+W/E3gu5CI2KTiKeDRu+lt93H1CRC0P/QIV3z1wffPlKJJ2eaf9/8+J5w7sIllfc0jIY+6LnzLw6rH9sdtn7+WyWW0mhKsnDl2sp7HCZDG7RG5FUPjHVGuDiM0insYR2xhy5ozTmnK+QNr+7rzMVj+vf4sYOgI8+wrY4MVdALrliZtORWh07OJq8f6zXi153KBYuXdZ6n1QvNhduOXf9xte34dV0NRdAala/bvLPyYfdDJ40a+QY9V9V/DC0ZthW4jgw6X4hfx4190G2MyhqFFddMzUsVopbo7tj1VuVvq0Oj9aIbvH//wzpoRRh/qKm06qGrdHWnEIOmiyo62ugye/w3p9L7cp1bWwatKYY+tPiDTKFRTCeNuR+e9R41auvoEb+HFDpqaf4eb7d0dkErxH7mnRMhlzhy6cpmPyO23nNuR6CmrILWiFP3g9XUotSQJ5tYjqx7gUiPH/QJ7nSyCVox111b1kg+Uyd6g6IjlJYR4/c6FUWt6Uu8rRJZBK3DZp2Y9QFq3TjejhONunX2iThEXXzQ+uDqHGa1jux4MtSNRmtdBo/3wVRKj7rooDUy14lZFxdKnyv3Q8uXdfZTyXPqYoPWemydE0Bd3Yu3MUzqHMn0OF2Oj7dRgiKD1ihbZ/219MNoW+qcOOtxJU7Nigy6zryQmP9LqzqpX2LQETD3C0yx4oLW1CHe8d24ra+2SdO11Kg1eMTPz1lRQWteF+/wboi5tzrnICXdflpM0Jo3p44quhQcPx9VqXNqDRClXIAqJujUm43cL5i0LXX1QyfhJXzDvIigtdPjHdyNLvnGz0VvOqLF+7Ib3bYaPzc32QetUSFlrlfKCJKrlCNgCVOP7IPWHWTxjo2VsKNzp8Eg5RxF35qJn5uTrIPWGmjK/I55czt0K0G8b7vJeQUp66BT1px1f0b8PPQv5YiY8/Qu26C1pBTvyJhGb364sF2p5yy64Sl+bg6yDTrlG84aTeLnobmUVQ9Fn+MonWXQmjvHOzCW6w51kXLzV44/iZBl0Ck/CpPrIc9FypQvx/OX7IJOmcPpK/iMzoOXMu3L7RbT7IJOmb8xOk+PlFE6ty9OZBd0r9/U0MrGMH6NaqakfB45HS2zClo7pteFFP1CZ/w8DE7KETOnH6vJKmiNvPHOiuU2Z3OXck6T02pHVkHLVPcT5HhWPQx6XT3M6eJWdkHrO4DxDhNuQJo5GqX/7yeJc5sCZhe0KOrJ36TQIa/Ur9W70GASnyDqekFOJ4SSZdATNF9mVM6LruLmPLhkHTRQF0HDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDCkHDyl/1/ylLAm186wAAAABJRU5ErkJggg==">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0b0d10; --surface:#14171c; --surface-2:#1b1f26; --line:#262b33;
+  --text:#e8eaed; --muted:#8a919c; --faint:#5b626d;
+  --accent:#7fd1ff; --accent-ink:#06202d; --warn:#f0b46a;
+  --r:18px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{max-width:520px;margin:0 auto;padding:calc(var(--safe-t) + 20px) 20px calc(var(--safe-b) + 110px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:28px}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:0 0 10px}
+h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:32px 0 12px}
+p.lead{font-size:19px;color:var(--muted);margin:0 0 24px;max-width:30ch}
+.muted{color:var(--muted)} .small{font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 8px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 0 8px;text-align:center}
+.day b{display:block;font-size:13px;font-weight:600}
+.day span{display:block;width:6px;height:6px;border-radius:50%;margin:7px auto 0;background:var(--faint)}
+.day[data-t=train] span{background:var(--muted)}
+.day[data-t=match] span{background:var(--accent)}
+.day.sel{border-color:var(--accent);background:var(--surface-2)}
+.day.today b{color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 16px;min-height:44px;font-size:15px;color:var(--text)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:18px;font-size:18px;font-weight:600;background:var(--accent);color:var(--accent-ink);min-height:58px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn+.btn{margin-top:10px}
+.rec{position:relative;overflow:hidden}
+.rec .kicker{font-size:13px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.rec .t{font-size:28px;font-weight:700;letter-spacing:-.01em}
+.rec p{color:var(--muted);margin:6px 0 18px}
+.note{border-left:2px solid var(--warn);padding:2px 0 2px 12px;color:var(--warn);font-size:14px;margin:0 0 16px}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .n{font-weight:500}
+.row .d{color:var(--muted);font-size:14px;white-space:nowrap}
+.quote{font-size:26px;line-height:1.25;letter-spacing:-.01em;font-weight:500;margin:0 0 10px}
+.quote+cite{color:var(--muted);font-style:normal;font-size:14px}
+.moment{padding:16px 0;border-bottom:1px solid var(--line)}
+.moment:last-child{border-bottom:0}
+.moment q{display:block;font-size:18px;quotes:none}
+.moment small{color:var(--muted);display:block;margin-top:6px}
+input[type=text],textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:17px;outline:none}
+input[type=text]:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:96px;resize:vertical}
+.q{margin:26px 0 10px;font-weight:600}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(11,13,16,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 8px calc(var(--safe-b) + 8px);display:flex;justify-content:center;z-index:5}
+nav.tabs .in{display:flex;max-width:520px;width:100%}
+nav.tabs button{flex:1;background:none;border:0;color:var(--muted);padding:10px 0;font-size:13px;letter-spacing:.04em;min-height:48px}
+nav.tabs button.on{color:var(--text)}
+nav.tabs button.on::before{content:"";display:block;width:4px;height:4px;border-radius:50%;background:var(--accent);margin:0 auto 6px}
+nav.tabs button:not(.on)::before{content:"";display:block;width:4px;height:4px;margin:0 auto 6px}
+/* runner */
+.runner{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;padding:calc(var(--safe-t) + 20px) 24px calc(var(--safe-b) + 24px)}
+.runner .top{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}
+.runner .bar{height:3px;background:var(--line);border-radius:3px;margin:14px 0 0;overflow:hidden}
+.runner .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s linear}
+.runner .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.runner .phase{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.runner .phase.rest{color:var(--muted)}
+.runner .clock{font-size:min(38vw,190px);font-weight:200;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:6px 0 10px}
+.runner .name{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.runner .reps{color:var(--text);font-size:18px;margin-top:8px}
+.runner .cue{color:var(--muted);font-size:19px;margin-top:10px;max-width:28ch}
+.runner .next{color:var(--faint);font-size:15px;margin-top:22px}
+.runner .ctrl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px}
+.runner .ctrl button{min-height:64px;border-radius:16px;border:1px solid var(--line);background:var(--surface);font-size:16px}
+.runner .ctrl .main{background:var(--text);color:var(--bg);border:0;font-weight:600;font-size:18px}
+.hidden{display:none!important}
+.done-mark{width:56px;height:56px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;margin-bottom:22px;color:var(--accent);font-size:24px}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.runner .bar i{transition:none}}
+@media (min-width:600px){h1{font-size:48px}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<nav class="tabs" id="tabs"><div class="in">
+  <button data-tab="today">Today</button>
+  <button data-tab="train">Train</button>
+  <button data-tab="play">Play</button>
+  <button data-tab="moments">Moments</button>
+</div></nav>
+
+<div class="runner hidden" id="runner">
+  <div class="top"><span id="rTotal"></span><button id="rVoice" class="chip" style="min-height:36px;padding:6px 12px;font-size:13px">Voice on</button></div>
+  <div class="bar"><i id="rBar"></i></div>
+  <div class="mid">
+    <div class="phase" id="rPhase"></div>
+    <div class="clock" id="rClock">0</div>
+    <div class="name" id="rName"></div>
+    <div class="reps" id="rReps"></div>
+    <div class="cue" id="rCue"></div>
+    <div class="next" id="rNext"></div>
+  </div>
+  <div class="ctrl">
+    <button id="rEnd">End</button>
+    <button id="rPause" class="main">Pause</button>
+    <button id="rSkip">Skip</button>
+  </div>
+</div>
+
+<script>
+(() => {
+"use strict";
+
+/* ---------- storage ---------- */
+const KEY = "float.v1";
+const DEFAULT = {
+  week: {0:"free",1:"train",2:"train",3:"free",4:"train",5:"free",6:"match"},
+  notes: {0:"",1:"U18 T1 at school",2:"Men's training",3:"",4:"Men's 2s and 3s",5:"",6:"League match"},
+  moments: [
+    {date:"", text:"First shuffle taker at the Nottingham Festival. Reverse from the edge of the D. Every one went in.", licence:"Phase 3"},
+    {date:"", text:"Receiver at short corners for every team I play in.", licence:""}
+  ],
+  checkins: [], licences: [], sessions: [], kneeSoreUntil: null, voice: true
+};
+function load(){
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return Object.assign({}, DEFAULT, s); } catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT));
+}
+let S = load();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const DAYS_LONG = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const iso = d => d.toISOString().slice(0,10);
+const todayIdx = new Date().getDay();
+const fmtDate = s => !s ? "Before Float" : new Date(s+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+function kneeSore(){ return S.kneeSoreUntil && S.kneeSoreUntil >= iso(new Date()); }
+
+/* ---------- view state ---------- */
+let V = { tab:"today", day: todayIdx, place:"vines", len:15, mode:null, knee:null, play:"before", licence:"", locked:false, after:{}, saved:false };
+
+/* ---------- recommendation ---------- */
+function recommend(d){
+  const t = S.week[d], prev = S.week[(d+6)%7], next = S.week[(d+1)%7];
+  const last = S.checkins[S.checkins.length-1];
+  const heavy = last && last.legs !== "fresh" && (Date.now() - new Date(last.date+"T20:00:00")) < 36*3600e3;
+  if (t === "match") return {mode:"match", kicker:"Match day", title:"Set your licence.", line:"Thirty seconds before you leave. Then phone away, music on."};
+  if (prev === "match" || heavy) return {mode:"recover", len:15, place:"home", kicker:"After a match", title:"Recover and reset.", line:"Legs first. Fifteen easy minutes at home. No jumps."};
+  if (next === "match") return {mode:"sharp", len:5, place:"vines", kicker:"Day before a match", title:"Short and sharp.", line:"Five minutes. Wake the legs up, nothing more."};
+  if (t === "train") return {mode:"control", len:15, place:"home", kicker:"Training tonight", title:"Balance and control.", line:"Fifteen minutes. Nothing heavy. Save it for tonight."};
+  return {mode:"build", len:30, place:"vines", kicker:"Free day", title:"Build day.", line:"The one to go hard. Thirty minutes of power and repeat speed."};
+}
+
+/* ---------- drill library ---------- */
+const ALL = ["vines","cage","pitch","home"];
+const D = {
+  jog:{n:"Easy jog",c:"Loose shoulders. Breathe.",w:60,homeN:"Jog on the spot"},
+  walk:{n:"Easy walk",c:"Slow down. Let the heart rate drop.",w:90,homeN:"Walk and shake out"},
+  swing:{n:"Leg swings",c:"Front to back, then across. Both legs.",w:45},
+  wgs:{n:"World's greatest stretch",c:"Slow. Open the hip. Reach long.",w:60},
+  pogo:{n:"Small pogo hops",c:"Quiet feet. Stay tall.",w:20,sets:2,rest:20,jump:1,alt:"calfraise"},
+  calfraise:{n:"Slow calf raises",c:"Three seconds up. Three down.",w:30,sets:2,rest:20},
+  snap:{n:"Snap-down to stick",c:"Drop fast. Land soft. Freeze.",r:"5 reps",w:25,sets:3,rest:40,jump:1,alt:"wallsit"},
+  squatj:{n:"Squat jump, stick it",c:"Up tall. Land soft. Hold two seconds.",r:"5 reps",w:25,sets:3,rest:45,jump:1,alt:"wallsit"},
+  squatj1:{n:"Squat jump, stick it",c:"Up tall. Land soft. Hold two seconds.",r:"4 reps",w:20,sets:2,rest:40,jump:1,alt:"wallsit"},
+  lateral:{n:"Lateral hop and stick",c:"One leg. Knee over toes. Hold.",r:"4 each side",w:30,sets:2,rest:40,jump:1,alt:"balance"},
+  broad:{n:"Broad jump to stick",c:"Swing. Jump. Land like a cat.",r:"4 reps",w:25,sets:2,rest:50,jump:1,places:["vines","pitch","cage"],alt:"wallsit"},
+  wallsit:{n:"Wall sit",c:"Hold. Easy breathing. Kind to the knees.",w:40,sets:2,rest:30},
+  medthrow:{n:"Med-ball rotational throw",c:"Turn from the hips. Like the reverse.",r:"5 each side",w:35,sets:3,rest:40,places:["cage","pitch","home"],alt:"medslam"},
+  medslam:{n:"Med-ball slam",c:"Tall, then violent. Reset each rep.",r:"6 reps",w:25,sets:2,rest:40},
+  decel:{n:"Run and stop",c:"Five metres. Stop in two steps. Low hips.",r:"6 reps",w:30,sets:2,rest:40,places:["vines","pitch","cage"],alt:"shufflestop"},
+  decel1:{n:"Run and stop",c:"Five metres. Stop in two steps. Low hips.",r:"5 reps",w:25,sets:1,rest:30,places:["vines","pitch","cage"],alt:"shufflestop"},
+  shufflestop:{n:"Shuffle and stop",c:"Three quick shuffles. Stop dead. Low hips.",r:"6 reps",w:30,sets:2,rest:30},
+  hands:{n:"Soft hands, tight space",c:"Ball on the stick. Small, quiet touches. Eyes up.",w:45,sets:2,rest:20},
+  sprints:{n:"Repeat sprints, 15 metres",c:"Fast and relaxed. Walk back.",r:"Go on the beep",w:5,sets:6,rest:25,places:["vines","pitch"],alt:"climbers"},
+  sprints3:{n:"Sprints, 15 metres",c:"Fast and relaxed. Walk back.",r:"Go on the beep",w:5,sets:3,rest:30,places:["vines","pitch"],alt:"climbers"},
+  shuttle:{n:"5-10-5 shuttle",c:"Low on the turn. Push out.",w:8,sets:4,rest:40,places:["vines","pitch","cage"],alt:"climbers"},
+  climbers:{n:"Mountain climbers",c:"Quick feet. Still hips.",w:20,sets:4,rest:40},
+  glide:{n:"Glide and carry",c:"Soft hands. Eyes up. Ghost past the cone.",r:"Ball on the stick",w:45,sets:3,rest:30,places:["cage","pitch"],alt:"hands"},
+  balance:{n:"Single-leg balance",c:"Soft knee. Still hips. That's the float.",r:"Switch legs at halfway",w:40,sets:2,rest:15},
+  splitsq:{n:"Dumbbell split squat",c:"Slow down, smooth up.",r:"6 each leg",w:45,sets:2,rest:45,places:["home"],alt:"rdl"},
+  rdl:{n:"Single-leg RDL",c:"Long spine. Hips square.",r:"6 each leg",w:45,sets:2,rest:30},
+  hip:{n:"Hip flexor stretch",c:"Squeeze the glute. Breathe into it.",w:60},
+  calf:{n:"Calf stretch",c:"Heel down. Long breath out.",w:45},
+  stretch:{n:"Easy stretch",c:"Hamstrings, hips, calves. No rush.",w:90},
+  breathe:{n:"Breathing",c:"Four in. Six out.",w:60},
+  visual:{n:"See one float",c:"Eyes closed. See yourself glide past one player into the D.",w:45}
+};
+const T = {
+  build:{5:["pogo","snap","squatj1","balance"],
+         15:["jog","swing","pogo","snap","squatj1","medthrow","sprints3","balance"],
+         30:["jog","swing","wgs","pogo","snap","squatj","lateral","broad","medthrow","medslam","decel","sprints","shuttle","splitsq","balance","stretch","breathe"]},
+  sharp:{5:["pogo","squatj1","decel1","visual"],
+         15:["jog","swing","pogo","squatj1","decel","sprints3","glide","visual"],
+         30:["jog","swing","wgs","pogo","squatj1","lateral","decel","sprints3","glide","shuttle","medthrow","balance","visual"]},
+  control:{5:["balance","decel1","visual"],
+         15:["jog","swing","balance","decel","glide","medthrow","visual"],
+         30:["jog","swing","wgs","balance","decel","glide","medthrow","rdl","splitsq","stretch","breathe","visual"]},
+  recover:{5:["breathe","hip","visual"],
+         15:["walk","wgs","hip","calf","balance","breathe","visual"],
+         30:["walk","wgs","hip","calf","balance","rdl","wallsit","stretch","breathe","visual"]}
+};
+const MODES = {build:"Build",sharp:"Sharp",control:"Control",recover:"Recover"};
+const PLACES = {vines:"The Vines",cage:"Cage",pitch:"Pitch",home:"Home"};
+
+function resolve(id, place, knee){
+  let d = D[id], guard = 0;
+  while (guard++ < 4){
+    if (d.places && !d.places.includes(place)) { d = D[d.alt]; continue; }
+    if (d.jump && knee === "sore") { d = D[d.alt]; continue; }
+    break;
+  }
+  return d;
+}
+function build(mode, len, place, knee){
+  const steps = [];
+  steps.push({k:"ready", n:"Get ready", c:"Phone somewhere you can see it.", secs:8});
+  const seen = new Set();
+  const ids = T[mode][len].filter(id => { const n = resolve(id, place, knee).n; if (seen.has(n)) return false; seen.add(n); return true; });
+  ids.forEach((id, i) => {
+    const d = resolve(id, place, knee);
+    let sets = d.sets || 1;
+    if (d.jump && knee === "bit") sets = Math.max(1, sets - 1);
+    const name = (place === "home" && d.homeN) ? d.homeN : d.n;
+    for (let s = 1; s <= sets; s++){
+      steps.push({k:"work", n:name, c:d.c, r:d.r||"", secs:d.w, set:s, sets});
+      const last = s === sets, lastDrill = i === ids.length - 1;
+      if (!last) steps.push({k:"rest", n:"Rest", secs:d.rest||20});
+      else if (!lastDrill) steps.push({k:"rest", n:"Rest", secs:d.rest ? Math.min(d.rest,30) : 10});
+    }
+  });
+  return steps;
+}
+const hasJumps = (mode,len,place) => T[mode][len].some(id => { const d = resolve(id, place, null); return d.jump; });
+const mins = steps => Math.round(steps.reduce((a,s)=>a+s.secs,0)/60);
+
+/* ---------- views ---------- */
+function render(){
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === V.tab));
+  const fn = {today:vToday, train:vTrain, play:vPlay, moments:vMoments}[V.tab];
+  $("#app").innerHTML = `<div class="brand"><i></i>Float</div><div class="fade">${fn()}</div>`;
+  window.scrollTo(0,0);
+}
+
+function vToday(){
+  const d = V.day, rec = recommend(d), t = S.week[d];
+  const isToday = d === todayIdx;
+  const knee = kneeSore() ? `<div class="note">Knees: no jumps until ${fmtDate(S.kneeSoreUntil)}.</div>` : "";
+  const action = rec.mode === "match"
+    ? `<button class="btn" data-go="play">Before you play</button><button class="btn ghost" data-go="after">After the game</button>`
+    : `<button class="btn" data-start="${rec.mode}|${rec.len}|${rec.place}">Start · ${rec.len} min · ${PLACES[rec.place]}</button><button class="btn ghost" data-go="train">Choose something else</button>`;
+  return `
+    <h1>${isToday ? "Today" : DAYS_LONG[d]}</h1>
+    <p class="lead">${esc(S.notes[d] || (t==="free" ? "Nothing on." : t==="match" ? "Match." : "Training."))}</p>
+    <div class="week">${DAYS.map((n,i)=>{const j=(i+1)%7;return `<button class="day ${j===d?"sel":""} ${j===todayIdx?"today":""}" data-t="${S.week[j]}" data-day="${j}"><b>${DAYS[j]}</b><span></span></button>`;}).join("")}</div>
+    <div class="seg" style="margin:10px 0 26px">
+      ${["free","train","match"].map(x=>`<button class="chip ${t===x?"on":""}" data-type="${x}">${{free:"Free",train:"Training",match:"Match"}[x]}</button>`).join("")}
+    </div>
+    <div class="card rec">
+      <div class="kicker">${rec.kicker}</div>
+      <div class="t">${rec.title}</div>
+      <p>${rec.line}</p>
+      ${knee}
+      ${action}
+    </div>`;
+}
+
+function vTrain(){
+  if (!V.mode){ const r = recommend(V.day); V.mode = r.mode === "match" ? "sharp" : r.mode; V.len = r.len || 5; V.place = r.place || "vines"; }
+  const steps = build(V.mode, V.len, V.place, kneeSore() ? "sore" : null);
+  const drills = []; steps.forEach(s => { if (s.k==="work" && s.set===1) drills.push(s); });
+  return `
+    <h1>Train</h1>
+    <p class="lead">Where are you, and how long have you got?</p>
+    <h2>Place</h2>
+    <div class="seg">${Object.keys(PLACES).map(p=>`<button class="chip ${V.place===p?"on":""}" data-place="${p}">${PLACES[p]}</button>`).join("")}</div>
+    <h2>Length</h2>
+    <div class="seg">${[5,15,30].map(l=>`<button class="chip ${V.len===l?"on":""}" data-len="${l}">${l} min</button>`).join("")}</div>
+    <h2>Focus</h2>
+    <div class="seg">${Object.keys(MODES).map(m=>`<button class="chip ${V.mode===m?"on":""}" data-mode="${m}">${MODES[m]}</button>`).join("")}</div>
+    <h2>The session · about ${mins(steps)} min</h2>
+    <div class="card" style="padding:4px 20px">
+      ${drills.map(s=>`<div class="row"><span class="n">${esc(s.n)}</span><span class="d">${s.sets>1?s.sets+" × ":""}${s.r?esc(s.r):s.secs+"s"}</span></div>`).join("")}
+    </div>
+    ${kneeSore() ? `<div class="note" style="margin-top:16px">Knees: jumps swapped out until ${fmtDate(S.kneeSoreUntil)}.</div>` : ""}
+    <div style="margin-top:22px"><button class="btn" data-start="${V.mode}|${V.len}|${V.place}">Start</button></div>`;
+}
+
+const LICENCES = ["Carry into the D three times","In space at the top of the D, I shoot","Take on my player when he's square","Ask for it in tight spaces","Play the way Jake said: free"];
+
+function vPlay(){
+  const seg = `<div class="seg" style="margin-bottom:26px">
+      <button class="chip ${V.play==="before"?"on":""}" data-play="before">Before you play</button>
+      <button class="chip ${V.play==="after"?"on":""}" data-play="after">After the game</button></div>`;
+  if (V.play === "before"){
+    if (V.locked){
+      return `${seg}<div class="done-mark">✓</div>
+        <h1>${esc(V.licence)}.</h1>
+        <p class="lead">That's your licence. Phone away. Music on.</p>
+        <button class="btn ghost" data-unlock>Change it</button>`;
+    }
+    const ms = S.moments.slice(-2).reverse();
+    return `${seg}
+      <p class="quote">“Play with absolute freedom and be yourself.”</p>
+      <cite>Jake Owen</cite>
+      <h2>Your moments</h2>
+      <div>${ms.map(m=>`<div class="moment"><q>${esc(m.text)}</q><small>${fmtDate(m.date)}</small></div>`).join("") || `<p class="muted">Your float moments will show here.</p>`}</div>
+      <h2>Today's licence</h2>
+      <div class="seg">${LICENCES.map(l=>`<button class="chip ${V.licence===l?"on":""}" data-lic="${esc(l)}">${esc(l)}</button>`).join("")}</div>
+      <p class="q">Or your own</p>
+      <input type="text" id="licIn" maxlength="80" placeholder="Today I…" value="${LICENCES.includes(V.licence)?"":esc(V.licence)}">
+      <div style="margin-top:22px"><button class="btn" data-lock ${V.licence?"":"disabled style='opacity:.4'"}>Lock it in</button></div>`;
+  }
+  // after
+  if (V.saved){
+    return `${seg}<div class="done-mark">✓</div><h1>Saved.</h1>
+      <p class="lead">${V.after.legs==="sore" ? "Knees come first. No jumps for two days." : V.after.legs==="heavy" ? "Easy day tomorrow." : "Another one for the list."}</p>
+      <button class="btn" data-go="moments">See your moments</button>`;
+  }
+  const lic = S.licences[S.licences.length-1];
+  const a = V.after;
+  const opt = (key,val,label) => `<button class="chip ${a[key]===val?"on":""}" data-after="${key}|${val}">${label}</button>`;
+  return `${seg}
+    <h1>How was it?</h1>
+    <p class="lead">Under a minute.</p>
+    <p class="q">${lic ? "Your licence: " + esc(lic.text) : "Your licence"}</p>
+    <div class="seg">${opt("lic","yes","Used it")}${opt("lic","partly","Partly")}${opt("lic","no","Not today")}</div>
+    <p class="q">One moment you floated</p>
+    <textarea id="momIn" maxlength="240" placeholder="Glided past two into the D…">${esc(a.moment||"")}</textarea>
+    <p class="q">Legs and knees</p>
+    <div class="seg">${opt("legs","fresh","Fresh")}${opt("legs","heavy","Heavy")}${opt("legs","sore","Sore")}</div>
+    <div style="margin-top:24px"><button class="btn" data-saveafter>Save</button></div>`;
+}
+
+function vMoments(){
+  const ms = S.moments.slice().reverse();
+  const sessions = S.sessions.length;
+  return `<h1>Moments</h1>
+    <p class="lead">Every time you floated.</p>
+    <div class="card" style="padding:4px 20px">
+      ${ms.map(m=>`<div class="moment"><q>${esc(m.text)}</q><small>${fmtDate(m.date)}${m.licence?" · "+esc(m.licence):""}</small></div>`).join("") || `<p class="muted">Nothing yet.</p>`}
+    </div>
+    <h2>Quietly</h2>
+    <p class="muted">${sessions} session${sessions===1?"":"s"} done · ${S.licences.length} licence${S.licences.length===1?"":"s"} set. Stays on this phone.</p>`;
+}
+
+/* ---------- knee check ---------- */
+function kneeCheck(cb){
+  $("#app").innerHTML = `<div class="brand"><i></i>Float</div><div class="fade">
+    <h1>Knees today?</h1><p class="lead">This session has jumps.</p>
+    <div class="list">
+      <button class="btn ghost" data-k="fine">Fine</button>
+      <button class="btn ghost" data-k="bit">A bit sore</button>
+      <button class="btn ghost" data-k="sore">Sore</button>
+    </div><p class="muted small" style="margin-top:18px">A bit sore means fewer jumps. Sore means none.</p></div>`;
+  $("#app").querySelectorAll("[data-k]").forEach(b => b.onclick = () => cb(b.dataset.k));
+}
+
+/* ---------- audio ---------- */
+let AC = null;
+function beep(f=880, d=.12, v=.18){
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.frequency.value = f; o.type = "sine";
+    g.gain.setValueAtTime(v, AC.currentTime); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d);
+    o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + d);
+  } catch(e){}
+}
+let voiceGB = null;
+function say(t){
+  if (!S.voice || !("speechSynthesis" in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    if (!voiceGB){ const vs = speechSynthesis.getVoices(); voiceGB = vs.find(v=>/en-GB/i.test(v.lang) && /Daniel|Arthur|Male/i.test(v.name)) || vs.find(v=>/en-GB/i.test(v.lang)) || null; }
+    if (voiceGB) u.voice = voiceGB;
+    u.lang = "en-GB"; u.rate = .95; u.pitch = .95;
+    speechSynthesis.speak(u);
+  } catch(e){}
+}
+
+/* ---------- runner ---------- */
+let R = null, wake = null;
+function startSession(mode, len, place, knee){
+  const steps = build(mode, len, place, knee);
+  R = {steps, i:0, left:steps[0].secs, paused:false, last:Date.now(), total:steps.reduce((a,s)=>a+s.secs,0), elapsed:0, mode, len, place};
+  $("#runner").classList.remove("hidden");
+  $("#rVoice").textContent = S.voice ? "Voice on" : "Voice off";
+  try { navigator.wakeLock && navigator.wakeLock.request("screen").then(w => wake = w).catch(()=>{}); } catch(e){}
+  beep(660,.08,.05); // unlocks audio on iOS within the tap
+  enterStep();
+  R.timer = setInterval(tick, 200);
+}
+function enterStep(){
+  const s = R.steps[R.i];
+  R.left = s.secs; R.spoken3 = false;
+  const nextWork = R.steps.slice(R.i+1).find(x => x.k === "work");
+  $("#rPhase").textContent = s.k === "work" ? (s.sets > 1 ? `Set ${s.set} of ${s.sets}` : "Work") : s.k === "rest" ? "Rest" : "Ready";
+  $("#rPhase").className = "phase" + (s.k === "work" ? "" : " rest");
+  $("#rName").textContent = s.k === "rest" ? (nextWork ? "Next: " + nextWork.n : "Last one done") : s.n;
+  $("#rReps").textContent = s.k === "work" ? (s.r || "") : "";
+  $("#rCue").textContent = s.k === "rest" ? (nextWork ? nextWork.c : "") : (s.c || "");
+  $("#rNext").textContent = s.k === "work" && nextWork ? "Then: " + nextWork.n : "";
+  if (s.k === "work"){
+    beep(1046,.18,.22);
+    say(s.set > 1 ? `Set ${s.set}. ${s.r || "Go"}.` : `${s.n}. ${s.r ? s.r + "." : ""} ${s.c}`);
+  } else if (s.k === "rest"){
+    beep(523,.15,.15);
+    const nw = R.steps[R.i+1];
+    say(`Rest ${s.secs}.` + (nw && nw.k==="work" && nw.set===1 ? ` Next, ${nw.n}.` : ""));
+  } else {
+    say("Get ready.");
+  }
+  paint();
+}
+function tick(){
+  const now = Date.now(), dt = (now - R.last)/1000; R.last = now;
+  if (R.paused) return;
+  R.left -= dt; R.elapsed += dt;
+  const sec = Math.ceil(R.left);
+  if (sec <= 3 && sec >= 1 && R.beeped !== sec + "|" + R.i){ R.beeped = sec + "|" + R.i; beep(784,.08,.12); }
+  if (R.left <= 0) next(); else paint();
+}
+function next(){
+  R.i++;
+  if (R.i >= R.steps.length) return finish();
+  enterStep();
+}
+function paint(){
+  $("#rClock").textContent = Math.max(0, Math.ceil(R.left));
+  $("#rBar").style.width = Math.min(100, R.elapsed / R.total * 100) + "%";
+  const leftMin = Math.max(0, Math.ceil((R.total - R.elapsed)/60));
+  $("#rTotal").textContent = `${PLACES[R.place]} · ${leftMin} min left`;
+}
+function stopRunner(){
+  clearInterval(R && R.timer);
+  try { speechSynthesis.cancel(); } catch(e){}
+  try { wake && wake.release(); } catch(e){}
+  $("#runner").classList.add("hidden");
+}
+function finish(){
+  const r = R;
+  stopRunner();
+  S.sessions.push({date: iso(new Date()), mode: r.mode, len: r.len, place: r.place});
+  save();
+  say("Done. Good work.");
+  $("#app").innerHTML = `<div class="brand"><i></i>Float</div><div class="fade">
+    <div class="done-mark">✓</div><h1>Done.</h1>
+    <p class="lead">${r.len} minutes in the bank. Drink some water.</p>
+    <button class="btn ghost" data-go="today">Back to today</button></div>`;
+}
+$("#rPause").onclick = () => { R.paused = !R.paused; $("#rPause").textContent = R.paused ? "Resume" : "Pause"; if (R.paused) try{speechSynthesis.cancel()}catch(e){} };
+$("#rSkip").onclick = () => next();
+$("#rEnd").onclick = () => { stopRunner(); render(); };
+$("#rVoice").onclick = () => { S.voice = !S.voice; save(); $("#rVoice").textContent = S.voice ? "Voice on" : "Voice off"; if(!S.voice) try{speechSynthesis.cancel()}catch(e){} };
+
+/* ---------- events ---------- */
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button[data-tab]"); if (!b) return;
+  V.tab = b.dataset.tab; if (V.tab === "play") { V.saved = false; } render();
+});
+document.getElementById("app").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const ds = b.dataset;
+  if (ds.day){ V.day = +ds.day; V.mode = null; return render(); }
+  if (ds.type){ S.week[V.day] = ds.type; save(); return render(); }
+  if (ds.go){
+    if (ds.go === "after"){ V.tab = "play"; V.play = "after"; V.saved = false; }
+    else if (ds.go === "play"){ V.tab = "play"; V.play = "before"; }
+    else V.tab = ds.go;
+    return render();
+  }
+  if (ds.place){ V.place = ds.place; return render(); }
+  if (ds.len){ V.len = +ds.len; return render(); }
+  if (ds.mode){ V.mode = ds.mode; return render(); }
+  if (ds.start){
+    const [m,l,p] = ds.start.split("|"); const len = +l;
+    V.mode = m; V.len = len; V.place = p;
+    if (kneeSore()) return startSession(m, len, p, "sore");
+    if (hasJumps(m, len, p)) return kneeCheck(k => startSession(m, len, p, k));
+    return startSession(m, len, p, null);
+  }
+  if (ds.play){ V.play = ds.play; V.saved = false; return render(); }
+  if (ds.lic !== undefined){ V.licence = ds.lic; return render(); }
+  if (ds.lock !== undefined){
+    if (!V.licence) return;
+    S.licences.push({date: iso(new Date()), text: V.licence}); save();
+    V.locked = true; return render();
+  }
+  if (ds.unlock !== undefined){ V.locked = false; return render(); }
+  if (ds.after){
+    const [k,v] = ds.after.split("|");
+    const m = $("#momIn"); if (m) V.after.moment = m.value;
+    V.after[k] = v; return render();
+  }
+  if (ds.saveafter !== undefined){
+    const m = $("#momIn"); V.after.moment = m ? m.value.trim() : "";
+    const lic = S.licences[S.licences.length-1];
+    const today = iso(new Date());
+    S.checkins.push({date: today, lic: V.after.lic || null, legs: V.after.legs || "fresh"});
+    if (V.after.moment) S.moments.push({date: today, text: V.after.moment, licence: lic ? lic.text : ""});
+    if (V.after.legs === "sore"){ const d = new Date(); d.setDate(d.getDate()+2); S.kneeSoreUntil = iso(d); }
+    save(); V.saved = true; return render();
+  }
+});
+document.getElementById("app").addEventListener("input", e => {
+  if (e.target.id === "licIn"){
+    V.licence = e.target.value.trim();
+    const btn = document.querySelector("[data-lock]");
+    if (btn){ btn.disabled = !V.licence; btn.style.opacity = V.licence ? 1 : .4; }
+    document.querySelectorAll("[data-lic]").forEach(c => c.classList.toggle("on", c.dataset.lic === V.licence));
+  }
+});
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => { voiceGB = null; };
+
+render();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>
