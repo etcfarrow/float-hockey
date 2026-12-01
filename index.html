@@ -171,6 +171,16 @@ nav.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1
 nav.tabs button.on{color:var(--lime)}
 nav.tabs button.on svg{filter:drop-shadow(0 0 6px rgba(200,255,46,.5))}
 
+/* welcome quote toast: non-blocking, no backdrop */
+.toast{position:fixed;left:50%;top:calc(var(--safe-t) + 12px);z-index:20;width:min(440px,calc(100% - 32px));transform:translate(-50%,-14px);opacity:0;transition:opacity .4s ease,transform .4s ease;background:rgba(10,17,33,.96);border:1px solid rgba(200,255,46,.35);border-radius:18px;padding:14px 42px 16px 16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);cursor:pointer;overflow:hidden}
+.toast.in{opacity:1;transform:translate(-50%,0)}
+.toast q{display:block;quotes:none;font:500 15px/1.45 var(--body);color:var(--text)}
+.toast small{display:block;margin-top:8px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.toast small b{color:var(--lime);font-weight:600}
+.toast .x{position:absolute;top:6px;right:6px;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:20px;line-height:1}
+.toast .life{position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--lime);transform-origin:left;animation:life 5s linear forwards}
+@keyframes life{to{transform:scaleX(0)}}
+
 /* runner */
 .runner{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;padding:calc(var(--safe-t) + 18px) 22px calc(var(--safe-b) + 22px);overflow:hidden}
 .runner::before{content:"";position:absolute;left:50%;top:42%;width:640px;height:640px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(200,255,46,.22),transparent 62%);transition:background .6s;pointer-events:none}
@@ -739,7 +749,53 @@ document.getElementById("app").addEventListener("input", e => {
 });
 if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => { voiceGB = null; };
 
+/* ---------- welcome quote toast ---------- */
+const TEAM_GB_QUOTES = [
+  { quote: "Be the best teammate you can be, work harder than anyone expects, and let your actions set the standard.", author: "Kate Richardson-Walsh", sport: "GB Hockey" },
+  { quote: "We didn't focus on the medal; we focused on being the best version of ourselves every single day.", author: "Kate Richardson-Walsh", sport: "GB Hockey" },
+  { quote: "Success doesn't happen by accident. It's built in the sessions nobody watches.", author: "Helen Richardson-Walsh", sport: "GB Hockey" },
+  { quote: "Control the controllables. Everything else is just noise.", author: "Maddie Hinch", sport: "GB Hockey" },
+  { quote: "Pressure is a privilege—it only arrives when you've earned the right to be in the arena.", author: "Maddie Hinch", sport: "GB Hockey" },
+  { quote: "You don't need to shout to lead; consistency and composure speak louder than anything.", author: "Alex Danson-Bennett", sport: "GB Hockey" },
+  { quote: "Fall in love with the details of your craft, and the big moments take care of themselves.", author: "Alex Danson-Bennett", sport: "GB Hockey" },
+  { quote: "Talent opens the door, but humility and work ethic decide how far inside you go.", author: "Barry Middleton", sport: "GB Hockey" },
+  { quote: "The best players make difficult things look simple because they see the picture before anyone else.", author: "Barry Middleton", sport: "GB Hockey" },
+  { quote: "Never let someone else's label define your ceiling. Just keep raising your standard on the pitch.", author: "Crista Cullen", sport: "GB Hockey" },
+  { quote: "Focus on the process, not the outcome. If you get the process right, the outcome takes care of itself.", author: "Sir Chris Hoy", sport: "Cycling" },
+  { quote: "The real work is done when nobody is clapping.", author: "Sir Chris Hoy", sport: "Cycling" },
+  { quote: "You don't have to be the loudest person in the room to be the strongest.", author: "Dame Jessica Ennis-Hill", sport: "Athletics" },
+  { quote: "Trust the miles you've put in when nobody else wanted to make the journey.", author: "Dame Kelly Holmes", sport: "Athletics" },
+  { quote: "Patience isn't waiting around—it's keeping your standard relentless until your moment arrives.", author: "Adam Peaty", sport: "Swimming" },
+  { quote: "Don't chase status; chase mastery. Status follows mastery every single time.", author: "Sir Ben Ainslie", sport: "Sailing" },
+  { quote: "The smallest margins come from the quietest preparation.", author: "Dame Laura Kenny", sport: "Cycling" },
+  { quote: "Stay composed under pressure—when everyone else speeds up, slow the game down in your head.", author: "Sir Jason Kenny", sport: "Cycling" },
+  { quote: "Hard work beats talent when talent doesn't work hard—and when talent works hard, nothing stops it.", author: "Sir Mo Farah", sport: "Athletics" },
+  { quote: "Leave no doubt. Make your performance so undeniable that selection becomes a formality.", author: "Sir Steve Redgrave", sport: "Rowing" }
+];
+const QUOTE_KEY = "float.lastQuote";
+// Shown once per app open. Never the same quote twice in a row.
+function showQuoteToast(){
+  let last = -1;
+  try { const raw = localStorage.getItem(QUOTE_KEY); if (raw !== null && !isNaN(+raw)) last = +raw; } catch(e){}
+  let i = Math.floor(Math.random() * TEAM_GB_QUOTES.length);
+  if (i === last) i = (i + 1 + Math.floor(Math.random() * (TEAM_GB_QUOTES.length - 1))) % TEAM_GB_QUOTES.length;
+  try { localStorage.setItem(QUOTE_KEY, String(i)); } catch(e){}
+  const q = TEAM_GB_QUOTES[i];
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.setAttribute("role", "status");
+  el.setAttribute("aria-live", "polite");
+  el.innerHTML = `<q>“${esc(q.quote)}”</q><small><b>${esc(q.author)}</b> · ${esc(q.sport)}</small><button class="x" aria-label="Dismiss">×</button><i class="life"></i>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
+  let closed = false;
+  const close = () => { if (closed) return; closed = true; el.classList.remove("in"); setTimeout(() => el.remove(), 450); };
+  el.addEventListener("click", close);
+  setTimeout(close, 5000);
+}
+
 render();
+showQuoteToast();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 </script>
