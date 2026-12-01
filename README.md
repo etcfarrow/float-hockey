@@ -11,5 +11,7 @@ A calm training companion for an attacking midfielder.
 
 Everything stays on your phone.
 
+Full product requirements: [PRD.md](PRD.md)
+
 ## Install on iPhone
 Open https://etcfarrow.github.io/float-hockey/ in Safari, tap Share, then **Add to Home Screen**.
