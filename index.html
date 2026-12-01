@@ -69,6 +69,7 @@ button{cursor:pointer}
 h1{font:800 44px/1 var(--display);letter-spacing:-.035em;margin:10px 0 10px}
 h1 em{font-style:normal;color:var(--lime)}
 h2{font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:34px 0 14px}
+h2.plan{display:inline-block;font:500 13px/1.2 var(--mono);letter-spacing:.14em;text-transform:none;background:linear-gradient(90deg,#c8ff2e,#e9f3ff 70%,#8d99ae);-webkit-background-clip:text;background-clip:text;color:transparent}
 p.lead{font-size:17px;color:var(--muted);margin:0 0 26px;max-width:32ch}
 .muted{color:var(--muted)} .small{font-size:14px}
 
@@ -410,7 +411,7 @@ function vToday(){
     <h1>${isToday ? "Let's <em>float.</em>" : DAYS_LONG[d] + "."}</h1>
     <div class="week" style="margin-top:26px">${DAYS.map((n,i)=>{const j=(i+1)%7;return `<button class="day ${j===d?"sel":""} ${j===todayIdx?"today":""}" data-t="${S.week[j]}" data-day="${j}"><b>${DAYS[j]}</b><span></span></button>`;}).join("")}</div>
     <div class="legend"><span><i></i>Free</span><span class="t"><i></i>Training</span><span class="m"><i></i>Match</span></div>
-    <h2>What's the plan?</h2>
+    <h2 class="plan">What's the plan?</h2>
     <div class="seg" style="margin-bottom:26px">
       ${["free","train","match"].map(x=>`<button class="chip ${t===x?"on":""}" data-type="${x}">${{free:"Free",train:"Training",match:"Match"}[x]}</button>`).join("")}
     </div>
