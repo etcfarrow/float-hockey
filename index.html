@@ -242,7 +242,7 @@ nav.tabs button.on{background:var(--text);color:var(--bg)}
 const KEY = "float.v1";
 const DEFAULT = {
   week: {0:"free",1:"train",2:"train",3:"free",4:"train",5:"free",6:"match"},
-  notes: {0:"",1:"U18 T1 at school",2:"Field hockey training",3:"",4:"Men's 2s and 3s",5:"",6:"League match"},
+  notes: {0:"",1:"U18 T1 at school",2:"",3:"",4:"Men's 2s and 3s",5:"",6:"League match"},
   moments: [
     {date:"", text:"First shuffle taker at the Nottingham Festival. Reverse from the edge of the D. Every one went in.", licence:"Phase 3"},
     {date:"", text:"Receiver at short corners for every team I play in.", licence:""}
@@ -408,10 +408,9 @@ function vToday(){
   return `
     <div class="kick">${isToday ? "Today · " + DAYS_LONG[d] : DAYS_LONG[d]}</div>
     <h1>${isToday ? "Let's <em>float.</em>" : DAYS_LONG[d] + "."}</h1>
-    <p class="lead">${esc(S.notes[d] || (t==="free" ? "Nothing on. Your day." : t==="match" ? "Match." : "Training."))}</p>
-    <div class="week">${DAYS.map((n,i)=>{const j=(i+1)%7;return `<button class="day ${j===d?"sel":""} ${j===todayIdx?"today":""}" data-t="${S.week[j]}" data-day="${j}"><b>${DAYS[j]}</b><span></span></button>`;}).join("")}</div>
+    <div class="week" style="margin-top:26px">${DAYS.map((n,i)=>{const j=(i+1)%7;return `<button class="day ${j===d?"sel":""} ${j===todayIdx?"today":""}" data-t="${S.week[j]}" data-day="${j}"><b>${DAYS[j]}</b><span></span></button>`;}).join("")}</div>
     <div class="legend"><span><i></i>Free</span><span class="t"><i></i>Training</span><span class="m"><i></i>Match</span></div>
-    <h2>This day is</h2>
+    <h2>What's the plan?</h2>
     <div class="seg" style="margin-bottom:26px">
       ${["free","train","match"].map(x=>`<button class="chip ${t===x?"on":""}" data-type="${x}">${{free:"Free",train:"Training",match:"Match"}[x]}</button>`).join("")}
     </div>
