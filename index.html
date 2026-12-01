@@ -509,7 +509,7 @@ function vTrain(){
     <div style="margin-top:22px"><button class="btn" data-start="${V.mode}|${V.len}|${V.place}">Start session <span class="arr">→</span></button></div>`;
 }
 
-const LICENCES = ["Carry into the D three times","In space at the top of the D, I shoot","Take on my player when he's square","Ask for it in tight spaces","Play the way Jake said: free"];
+const LICENCES = ["Carry into the D three times","In space at the top of the D, I shoot","Take on my player when he's square","Ask for it in tight spaces","Play with absolute freedom"];
 
 function vPlay(){
   const seg = `<div class="seg" style="margin-bottom:28px">
@@ -529,7 +529,7 @@ function vPlay(){
     const ms = S.moments.slice(-2).reverse();
     return `${seg}
       <p class="quote">“Play with <mark>absolute freedom</mark> and be yourself.”</p>
-      <div class="by">Jake Owen</div>
+      <div class="by">A coach's advice</div>
       <h2>You, at your best</h2>
       <div class="card" style="padding:4px 20px">${ms.map(m=>`<div class="moment"><q>${esc(m.text)}</q><small>${fmtDate(m.date)}</small></div>`).join("") || `<p class="muted">Your float moments will show here.</p>`}</div>
       <h2>Today's licence</h2>
