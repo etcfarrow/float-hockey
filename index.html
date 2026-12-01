@@ -45,7 +45,7 @@ button{cursor:pointer}
 .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @keyframes drift{to{transform:translate(-40px,50px) scale(1.1)}}
 
-.app{max-width:520px;margin:0 auto;padding:calc(var(--safe-t) + 18px) 20px calc(var(--safe-b) + 120px)}
+.app{max-width:520px;margin:0 auto;padding:calc(var(--safe-t) + 18px) 20px calc(var(--safe-b) + 100px)}
 
 /* logo */
 .brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
@@ -84,9 +84,15 @@ p.lead{font-size:17px;color:var(--muted);margin:0 0 26px;max-width:32ch}
 .day.today b{color:var(--text)}
 .day.sel{border-color:var(--lime);background:rgba(200,255,46,.07)}
 .day.sel b{color:var(--lime)}
-.legend{display:flex;gap:14px;margin:10px 2px 0;font:500 11px var(--mono);color:var(--faint);letter-spacing:.04em}
-.legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--faint)}
-.legend .t i{background:var(--muted)} .legend .m i{background:var(--lime)}
+.legend{display:flex;gap:16px;margin:12px 2px 0;font:500 11px var(--mono);color:var(--muted);letter-spacing:.04em}
+.legend span{display:flex;align-items:center;gap:7px}
+.dot{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.dot.train{background:var(--muted)}
+.dot.match{background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.chip .dot{margin-right:9px;vertical-align:1px}
+.chip.on .dot{background:var(--lime-ink);box-shadow:none}
+.day.sel[data-t=match]{box-shadow:0 0 0 1px var(--lime),0 0 18px -4px rgba(200,255,46,.6)}
+.rec.swap{animation:fade .35s cubic-bezier(.2,.7,.2,1) both}
 
 /* chips & buttons */
 .seg{display:flex;gap:8px;flex-wrap:wrap}
@@ -105,7 +111,9 @@ p.lead{font-size:17px;color:var(--muted);margin:0 0 26px;max-width:32ch}
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .rec{border:1px solid transparent;background:linear-gradient(var(--card-solid),var(--card-solid)) padding-box,linear-gradient(140deg,rgba(200,255,46,.7),rgba(47,107,255,.45) 45%,rgba(255,255,255,.06) 80%) border-box;overflow:hidden}
 .rec::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,46,.16),transparent 70%)}
-.rec .t{font:800 30px/1.05 var(--display);letter-spacing:-.03em;margin:12px 0 8px}
+.rec .t{font:800 30px/1.05 var(--display);letter-spacing:-.03em;margin:10px 0 8px}
+.tag{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:5px 11px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.04);font:500 11px/1.2 var(--mono);letter-spacing:.04em;color:#c3cbd8}
+.tag i{font-style:normal;color:var(--lime)}
 .rec p{color:var(--muted);margin:0 0 20px;max-width:30ch}
 .stats{display:flex;gap:18px;margin:0 0 20px}
 .stats div{font:600 11px/1.2 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
@@ -127,6 +135,7 @@ p.lead{font-size:17px;color:var(--muted);margin:0 0 26px;max-width:32ch}
 .lic-grid{display:flex;flex-direction:column;gap:8px}
 .lic{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:18px;padding:14px 16px;font-weight:500;min-height:54px}
 .lic::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-2)}
+.lic .sub{margin-left:auto;font:500 11px var(--mono);letter-spacing:.04em;color:var(--muted)}
 .lic.on{border-color:var(--lime);background:rgba(200,255,46,.08)}
 .lic.on::before{border-color:var(--lime);background:var(--lime);box-shadow:0 0 12px var(--lime)}
 .ticket{position:relative;border-radius:28px;padding:26px 22px;background:linear-gradient(150deg,#d6ff4f,#a6f000 55%,#7fd000);color:var(--lime-ink);overflow:hidden;box-shadow:0 30px 80px -30px rgba(200,255,46,.7)}
@@ -155,10 +164,12 @@ textarea{min-height:100px;resize:vertical}
 .q{margin:28px 0 12px;font-weight:600}
 
 /* nav */
-nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-b) + 14px);z-index:5;width:min(440px,calc(100% - 28px))}
-nav.tabs .in{display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(10,16,30,.78);border:1px solid var(--line-2);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
-nav.tabs button{flex:1;background:none;border:0;border-radius:999px;color:var(--muted);padding:12px 0;font:600 12px var(--body);letter-spacing:.02em;min-height:46px;transition:all .2s}
-nav.tabs button.on{background:var(--text);color:var(--bg)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(5,9,17,.94);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-top:1px solid var(--line-2);padding:4px 8px calc(var(--safe-b) + 4px)}
+nav.tabs .in{display:flex;max-width:520px;margin:0 auto}
+nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--muted);padding:8px 0 6px;font:600 11px var(--body);letter-spacing:.02em;min-height:56px;transition:color .2s}
+nav.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button.on{color:var(--lime)}
+nav.tabs button.on svg{filter:drop-shadow(0 0 6px rgba(200,255,46,.5))}
 
 /* runner */
 .runner{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;padding:calc(var(--safe-t) + 18px) 22px calc(var(--safe-b) + 22px);overflow:hidden}
@@ -209,10 +220,10 @@ nav.tabs button.on{background:var(--text);color:var(--bg)}
 <div class="app" id="app"></div>
 
 <nav class="tabs" id="tabs"><div class="in">
-  <button data-tab="today">Today</button>
-  <button data-tab="train">Train</button>
-  <button data-tab="play">Play</button>
-  <button data-tab="moments">Moments</button>
+  <button data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Today</button>
+  <button data-tab="train"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.5h4M18.5 6.5l1.5-1.5"/></svg>Train</button>
+  <button data-tab="play"><svg viewBox="0 0 24 24"><path d="M15.5 3 11 15.5c-1 2.8-3.2 4.6-5.4 3.6-1.5-.7-1.2-2.6.3-3"/><circle cx="7" cy="9" r="2.2"/></svg>Play</button>
+  <button data-tab="moments"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.9 5.1.4-3.9 3.3 1.2 5-4.3-2.7-4.3 2.7 1.2-5L5 8.8l5.1-.4z"/></svg>Moments</button>
 </div></nav>
 
 <div class="runner hidden" id="runner" data-phase="ready">
@@ -292,15 +303,37 @@ const BRAND = (river) => `<div class="brand${river ? " river" : ""}"><div class=
 let V = { tab:"today", day: todayIdx, place:"vines", len:15, mode:null, knee:null, play:"before", licence:"", locked:false, after:{}, saved:false };
 
 /* ---------- recommendation ---------- */
+const partOfDay = () => { const h = new Date().getHours(); return h < 12 ? "morning" : h < 17 ? "afternoon" : h < 21 ? "evening" : "late"; };
+// Category tag shown above the plan title.
+const TAGS = {
+  build:["Power & Repeat Speed","High impact"],
+  sharp:["Speed & Activation","Low volume"],
+  control:["Stickwork & Balance","Low impact"],
+  recover:["Mobility & Reset","No impact"],
+  match:["Licence & Mindset","Pre-match"]
+};
 function recommend(d){
   const t = S.week[d], prev = S.week[(d+6)%7], next = S.week[(d+1)%7];
   const last = S.checkins[S.checkins.length-1];
   const heavy = last && last.legs !== "fresh" && (Date.now() - new Date(last.date+"T20:00:00")) < 36*3600e3;
-  if (t === "match") return {mode:"match", kicker:"Match day", title:"Set your licence.", line:"Thirty seconds before you leave. Then phone away, music on."};
+  const p = d === todayIdx ? partOfDay() : null;
+  if (t === "match"){
+    if (p === "evening" || p === "late") return {mode:"match", after:true, tag:["Reflect & Recover","Post-match"], kicker:"Match day", title:"How did it go?", line:"Sixty seconds. Licence, one moment you floated, legs."};
+    return {mode:"match", kicker:"Match day", title:"Set your licence.", line:"Thirty seconds before you leave. Then phone away, music on."};
+  }
   if (prev === "match" || heavy) return {mode:"recover", len:15, place:"home", kicker:"After a match", title:"Recover and reset.", line:"Legs first. Fifteen easy minutes at home. No jumps."};
-  if (next === "match") return {mode:"sharp", len:5, place:"vines", kicker:"Day before a match", title:"Short and sharp.", line:"Five minutes. Wake the legs up, nothing more."};
-  if (t === "train") return {mode:"control", len:15, place:"home", kicker:"Training tonight", title:"Balance and control.", line:"Fifteen minutes. Nothing heavy. Save it for tonight."};
-  return {mode:"build", len:30, place:"vines", kicker:"Free day", title:"Build day.", line:"The one to go hard. Power and repeat speed."};
+  if (next === "match") return {mode:"sharp", len:5, place:"vines", kicker:"Day before a match", title:"Short and sharp.",
+    line: p === "late" ? "Match tomorrow. Five easy minutes, then an early night." : "Five minutes. Wake the legs up, nothing more."};
+  if (t === "train"){
+    const kicker = p === "evening" ? "Training tonight" : p === "late" ? "Training done" : p ? "Training later today" : "Training day";
+    const line = p === "late" ? "Fifteen easy minutes of balance and touch. Then rest."
+      : p === "evening" ? "Fifteen minutes to switch on. Nothing heavy before the session."
+      : p ? "Fifteen minutes. Nothing heavy. Save the legs for later."
+      : "Fifteen minutes on the day. Nothing heavy before the session.";
+    return {mode:"control", len:15, place:"home", kicker, title:"Balance and control.", line};
+  }
+  return {mode:"build", len:30, place:"vines", kicker:"Free day", title:"Build day.",
+    line: p === "late" ? "Late start. Keep it crisp: quality over volume." : "The one to go hard. Power and repeat speed."};
 }
 
 /* ---------- drill library ---------- */
@@ -311,22 +344,22 @@ const D = {
   wgs:{n:"World's greatest stretch",c:"Slow. Open the hip. Reach long.",w:60},
   pogo:{n:"Small pogo hops",c:"Quiet feet. Stay tall.",w:20,sets:2,rest:20,jump:1,alt:"calfraise"},
   calfraise:{n:"Slow calf raises",c:"Three seconds up. Three down.",w:30,sets:2,rest:20},
-  snap:{n:"Snap-down to stick",c:"Drop fast. Land soft. Freeze.",r:"5 reps",w:25,sets:3,rest:40,jump:1,alt:"wallsit"},
+  snap:{n:"Snap-down to stick",c:"Drop fast. Land soft. Freeze, like receiving on the move.",r:"5 reps",w:25,sets:3,rest:40,jump:1,alt:"wallsit"},
   squatj:{n:"Squat jump, stick it",c:"Up tall. Land soft. Hold two seconds.",r:"5 reps",w:25,sets:3,rest:45,jump:1,alt:"wallsit"},
   squatj1:{n:"Squat jump, stick it",c:"Up tall. Land soft. Hold two seconds.",r:"4 reps",w:20,sets:2,rest:40,jump:1,alt:"wallsit"},
-  lateral:{n:"Lateral hop and stick",c:"One leg. Knee over toes. Hold.",r:"4 each side",w:30,sets:2,rest:40,jump:1,alt:"balance"},
+  lateral:{n:"Lateral hop and stick",c:"One leg. Knee over toes. Hold, like cutting inside.",r:"4 each side",w:30,sets:2,rest:40,jump:1,alt:"balance"},
   broad:{n:"Broad jump to stick",c:"Swing. Jump. Land like a cat.",r:"4 reps",w:25,sets:2,rest:50,jump:1,places:["vines","pitch","cage"],alt:"wallsit"},
   wallsit:{n:"Wall sit",c:"Hold. Easy breathing. Kind to the knees.",w:40,sets:2,rest:30},
   medthrow:{n:"Med-ball rotational throw",c:"Turn from the hips. Like the reverse.",r:"5 each side",w:35,sets:3,rest:40,places:["cage","pitch","home"],alt:"medslam"},
   medslam:{n:"Med-ball slam",c:"Tall, then violent. Reset each rep.",r:"6 reps",w:25,sets:2,rest:40},
-  decel:{n:"Run and stop",c:"Five metres. Stop in two steps. Low hips.",r:"6 reps",w:30,sets:2,rest:40,places:["vines","pitch","cage"],alt:"shufflestop"},
-  decel1:{n:"Run and stop",c:"Five metres. Stop in two steps. Low hips.",r:"5 reps",w:25,sets:1,rest:30,places:["vines","pitch","cage"],alt:"shufflestop"},
-  shufflestop:{n:"Shuffle and stop",c:"Three quick shuffles. Stop dead. Low hips.",r:"6 reps",w:30,sets:2,rest:30},
+  decel:{n:"Run and stop",c:"Five metres. Stop in two steps. Low hips, like closing down.",r:"6 reps",w:30,sets:2,rest:40,places:["vines","pitch","cage"],alt:"shufflestop"},
+  decel1:{n:"Run and stop",c:"Five metres. Stop in two steps. Low hips, like closing down.",r:"5 reps",w:25,sets:1,rest:30,places:["vines","pitch","cage"],alt:"shufflestop"},
+  shufflestop:{n:"Shuffle and stop",c:"Three quick shuffles. Stop dead. Stick side low.",r:"6 reps",w:30,sets:2,rest:30},
   hands:{n:"Soft hands, tight space",c:"Ball on the stick. Small, quiet touches. Eyes up.",w:45,sets:2,rest:20},
-  sprints:{n:"Repeat sprints, 15 metres",c:"Fast and relaxed. Walk back.",r:"Go on the beep",w:5,sets:6,rest:25,places:["vines","pitch"],alt:"climbers"},
-  sprints3:{n:"Sprints, 15 metres",c:"Fast and relaxed. Walk back.",r:"Go on the beep",w:5,sets:3,rest:30,places:["vines","pitch"],alt:"climbers"},
-  shuttle:{n:"5-10-5 shuttle",c:"Low on the turn. Push out.",w:8,sets:4,rest:40,places:["vines","pitch","cage"],alt:"climbers"},
-  climbers:{n:"Mountain climbers",c:"Quick feet. Still hips.",w:20,sets:4,rest:40},
+  sprints:{n:"Repeat sprints, 15 metres",c:"Fast and relaxed, like breaking onto a long ball. Walk back.",r:"Go on the beep",w:5,sets:6,rest:25,places:["vines","pitch"],alt:"climbers"},
+  sprints3:{n:"Sprints, 15 metres",c:"Fast and relaxed, like breaking onto a long ball. Walk back.",r:"Go on the beep",w:5,sets:3,rest:30,places:["vines","pitch"],alt:"climbers"},
+  shuttle:{n:"5-10-5 shuttle",c:"Low on the turn. Push out, like losing your marker.",w:8,sets:4,rest:40,places:["vines","pitch","cage"],alt:"climbers"},
+  climbers:{n:"Mountain climbers",c:"Quick feet. Still hips. Low, like a jab tackle stance.",w:20,sets:4,rest:40},
   glide:{n:"Glide and carry",c:"Soft hands. Eyes up. Ghost past the cone.",r:"Ball on the stick",w:45,sets:3,rest:30,places:["cage","pitch"],alt:"hands"},
   balance:{n:"Single-leg balance",c:"Soft knee. Still hips. That's the float.",r:"Switch legs at halfway",w:40,sets:2,rest:15},
   splitsq:{n:"Dumbbell split squat",c:"Slow down, smooth up.",r:"6 each leg",w:45,sets:2,rest:45,places:["home"],alt:"rdl"},
@@ -374,7 +407,7 @@ function build(mode, len, place, knee){
     if (d.jump && knee === "bit") sets = Math.max(1, sets - 1);
     const name = (place === "home" && d.homeN) ? d.homeN : d.n;
     for (let s = 1; s <= sets; s++){
-      steps.push({k:"work", n:name, c:d.c, r:d.r||"", secs:d.w, set:s, sets, jump:!!d.jump});
+      steps.push({k:"work", n:name, c:d.c, r:d.r||"", secs:d.w, set:s, sets, jump:!!d.jump, di:i+1, dn:ids.length});
       const last = s === sets, lastDrill = i === ids.length - 1;
       if (!last) steps.push({k:"rest", n:"Rest", secs:d.rest||20});
       else if (!lastDrill) steps.push({k:"rest", n:"Rest", secs:d.rest ? Math.min(d.rest,30) : 10});
@@ -392,14 +425,27 @@ function render(){
   $("#app").innerHTML = BRAND(V.tab === "today") + `<div class="fade">${fn()}</div>`;
   window.scrollTo(0,0);
 }
+// Day or plan change: keep the scroll position, animate only the plan card.
+function renderToday(){
+  const y = window.scrollY;
+  V.swap = true;
+  $("#app").innerHTML = BRAND(true) + `<div>${vToday()}</div>`;
+  V.swap = false;
+  window.scrollTo(0, y);
+}
 
 function vToday(){
   const d = V.day, rec = recommend(d), t = S.week[d];
   const isToday = d === todayIdx;
   const knee = kneeSore() ? `<div class="note">Knees: no jumps until ${fmtDate(S.kneeSoreUntil)}.</div>` : "";
   let body;
+  const tagParts = rec.tag || TAGS[rec.mode].slice();
+  if (kneeSore() && rec.mode !== "match") tagParts[1] = "Knee-safe";
+  const tag = `<div class="tag">${tagParts.map(esc).join(" <i>•</i> ")}</div>`;
   if (rec.mode === "match"){
-    body = `<button class="btn" data-go="play">Before you play <span class="arr">→</span></button><button class="btn ghost" data-go="after">After the game</button>`;
+    body = rec.after
+      ? `<button class="btn" data-go="after">After the game <span class="arr">→</span></button><button class="btn ghost" data-go="play">Before you play</button>`
+      : `<button class="btn" data-go="play">Before you play <span class="arr">→</span></button><button class="btn ghost" data-go="after">After the game</button>`;
   } else {
     const steps = build(rec.mode, rec.len, rec.place, kneeSore() ? "sore" : null);
     const drills = steps.filter(s => s.k==="work" && s.set===1).length;
@@ -410,13 +456,14 @@ function vToday(){
     <div class="kick">${isToday ? "Today · " + DAYS_LONG[d] : DAYS_LONG[d]}</div>
     <h1>${isToday ? "Let's <em>float.</em>" : DAYS_LONG[d] + "."}</h1>
     <div class="week" style="margin-top:26px">${DAYS.map((n,i)=>{const j=(i+1)%7;return `<button class="day ${j===d?"sel":""} ${j===todayIdx?"today":""}" data-t="${S.week[j]}" data-day="${j}"><b>${DAYS[j]}</b><span></span></button>`;}).join("")}</div>
-    <div class="legend"><span><i></i>Free</span><span class="t"><i></i>Training</span><span class="m"><i></i>Match</span></div>
+    <div class="legend"><span><i class="dot"></i>Free</span><span><i class="dot train"></i>Training</span><span><i class="dot match"></i>Match</span></div>
     <h2 class="plan">What's the plan?</h2>
     <div class="seg" style="margin-bottom:26px">
-      ${["free","train","match"].map(x=>`<button class="chip ${t===x?"on":""}" data-type="${x}">${{free:"Free",train:"Training",match:"Match"}[x]}</button>`).join("")}
+      ${["free","train","match"].map(x=>`<button class="chip ${t===x?"on":""}" data-type="${x}"><i class="dot ${x}"></i>${{free:"Free",train:"Training",match:"Match"}[x]}</button>`).join("")}
     </div>
-    <div class="card rec">
+    <div class="card rec ${V.swap ? "swap" : ""}">
       <div class="kick">${rec.kicker}</div>
+      ${tag}
       <div class="t">${rec.title}</div>
       <p>${rec.line}</p>
       ${knee}
@@ -511,16 +558,22 @@ function vMoments(){
 }
 
 /* ---------- knee check ---------- */
-function kneeCheck(cb){
+// Optional pre-session check-in. Fresh = full session, heavy = fewer jumps, sore knees = no jumps.
+function legsCheck(m, len, p, cb){
+  const jumps = hasJumps(m, len, p);
+  const drills = build(m, len, p, null).filter(s => s.k === "work" && s.set === 1).length;
   $("#app").innerHTML = BRAND(false) + `<div class="fade">
-    <div class="kick">Quick check</div>
-    <h1>Knees today?</h1><p class="lead">This session has jumps.</p>
+    <div class="kick">Optional check-in</div>
+    <h1>How are the legs feeling?</h1>
+    <p class="lead">${len} min · ${drills} drills · ${esc(PLACES[p])}${jumps ? "" : " · no jumps in this one"}</p>
     <div class="lic-grid">
-      <button class="lic" data-k="fine">Fine</button>
-      <button class="lic" data-k="bit">A bit sore · fewer jumps</button>
-      <button class="lic" data-k="sore">Sore · no jumps</button>
-    </div></div>`;
-  $("#app").querySelectorAll("[data-k]").forEach(b => b.onclick = () => cb(b.dataset.k));
+      <button class="lic" data-k="fine">Fresh <span class="sub">Full session</span></button>
+      <button class="lic" data-k="bit">Heavy <span class="sub">${jumps ? "Fewer jumps" : "Same session, easy pace"}</span></button>
+      <button class="lic" data-k="sore">Sore knees <span class="sub">${jumps ? "No jumps" : "Same session, go gently"}</span></button>
+    </div>
+    <button class="btn ghost" data-k="skip" style="margin-top:14px">Skip · just start</button></div>`;
+  window.scrollTo(0,0);
+  $("#app").querySelectorAll("[data-k]").forEach(b => b.onclick = () => cb(b.dataset.k === "fine" || b.dataset.k === "skip" ? null : b.dataset.k));
 }
 
 /* ---------- audio ---------- */
@@ -564,6 +617,7 @@ function startSession(mode, len, place, knee){
 function enterStep(){
   const s = R.steps[R.i];
   R.left = s.secs;
+  if (s.di) { R.di = s.di; R.dn = s.dn; }
   const nextWork = R.steps.slice(R.i+1).find(x => x.k === "work");
   $("#runner").dataset.phase = s.k;
   $("#rPhase").textContent = s.k === "work" ? (s.sets > 1 ? `Set ${s.set} / ${s.sets}` : "Go") : s.k === "rest" ? "Rest" : "Ready";
@@ -602,7 +656,7 @@ function paint(){
   $("#rRing").style.strokeDashoffset = (RING * (1 - Math.max(0, R.left) / s.secs)).toFixed(1);
   $("#rBar").style.width = Math.min(100, R.elapsed / R.total * 100) + "%";
   const leftMin = Math.max(0, Math.ceil((R.total - R.elapsed)/60));
-  $("#rTotal").textContent = `${PLACES[R.place]} · ${leftMin} min left`;
+  $("#rTotal").textContent = (R.di ? `Drill ${R.di} / ${R.dn}` : PLACES[R.place]) + ` · ${leftMin} min left`;
 }
 function stopRunner(){
   clearInterval(R && R.timer);
@@ -635,8 +689,8 @@ document.getElementById("tabs").addEventListener("click", e => {
 document.getElementById("app").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const ds = b.dataset;
-  if (ds.day){ V.day = +ds.day; V.mode = null; return render(); }
-  if (ds.type){ S.week[V.day] = ds.type; save(); return render(); }
+  if (ds.day){ V.day = +ds.day; V.mode = null; return renderToday(); }
+  if (ds.type){ S.week[V.day] = ds.type; save(); V.mode = null; return renderToday(); }
   if (ds.go){
     if (ds.go === "after"){ V.tab = "play"; V.play = "after"; V.saved = false; }
     else if (ds.go === "play"){ V.tab = "play"; V.play = "before"; }
@@ -650,8 +704,7 @@ document.getElementById("app").addEventListener("click", e => {
     const [m,l,p] = ds.start.split("|"); const len = +l;
     V.mode = m; V.len = len; V.place = p;
     if (kneeSore()) return startSession(m, len, p, "sore");
-    if (hasJumps(m, len, p)) return kneeCheck(k => startSession(m, len, p, k));
-    return startSession(m, len, p, null);
+    return legsCheck(m, len, p, k => startSession(m, len, p, k));
   }
   if (ds.play){ V.play = ds.play; V.saved = false; return render(); }
   if (ds.lic !== undefined){ V.licence = ds.lic; return render(); }
